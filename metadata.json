@@ -1,0 +1,8 @@
+{
+  "name": "NotiFlow / OmniSync",
+  "description": "Smart notification filter and integration manager with AI classification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

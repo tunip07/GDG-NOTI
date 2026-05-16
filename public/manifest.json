@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "NotiFlow — AI Smart Notification Filter",
+  "version": "1.0.0",
+  "description": "Smart AI notification filter that classifies Gmail, Telegram, Zalo, Messenger notifications using Gemini AI.",
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "Open NotiFlow"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "notifications",
+    "alarms",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*.google.com/*",
+    "https://*.messenger.com/*",
+    "https://*.zalo.me/*",
+    "https://*.telegram.org/*",
+    "https://*.instagram.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/*",
+        "https://*.messenger.com/*",
+        "https://chat.zalo.me/*",
+        "https://web.telegram.org/*",
+        "https://www.instagram.com/*"
+      ],
+      "js": ["content.js", "ghost-reply.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
